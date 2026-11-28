@@ -447,6 +447,26 @@ td.cfc-links{font-size:.88rem;white-space:nowrap}
 .article table thead th,.article table tr:first-child th{background:color-mix(in srgb,var(--marker) 16%,var(--card));color:var(--ink);font-size:.82rem;text-transform:none;letter-spacing:0;font-weight:700}
 .article table tr:last-child td{border-bottom:none}
 .article table tbody tr:nth-child(even){background:color-mix(in srgb,var(--ink) 4%,transparent)}
+/* Página Sobre: números em destaque, linha do tempo e chamadas */
+.sobre-intro{font-size:1.15rem;max-width:62ch}
+.sobre-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0 8px}
+.sobre-stats .stat{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--marker);border-radius:var(--r);padding:16px}
+.sobre-stats .stat strong{display:block;font-family:var(--font-display);font-size:1.45rem;line-height:1.15}
+.sobre-stats .stat span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+.trajetoria{list-style:none;padding:0;margin:18px 0 0;border-left:3px solid var(--line)}
+.trajetoria li{position:relative;padding:0 0 22px 22px;max-width:none}
+.trajetoria li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--marker);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}
+.trajetoria .quando{display:block;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trajetoria h3{margin:2px 0 4px;font-size:1.12rem}
+.trajetoria p{margin:0}
+.sobre-pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.sobre-pilares .card h3{margin:0;font-size:1.05rem}
+.sobre-pilares .card p{margin:0;font-size:.98rem}
+.sobre-cta{margin:34px 0 8px;padding:24px;border-radius:14px;background:var(--ink);color:var(--paper)}
+.sobre-cta h2{margin:0 0 6px;color:var(--paper)}
+.sobre-cta p{color:color-mix(in srgb,var(--paper) 85%,transparent);margin:0 0 16px}
+.sobre-cta .actions{display:flex;flex-wrap:wrap;gap:10px}
+.sobre-cta .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
 </style>
 </head>
 <body>
@@ -709,10 +729,44 @@ td.cfc-links{font-size:.88rem;white-space:nowrap}
     <section>
       <div class="wrap article">
         <span class="eyebrow">Sobre</span>
-        <img id="foto-sobre" class="foto-sobre" alt="Foto do autor" hidden>
-        <h1>Quem escreve por aqui</h1>
-        <p>Sou estudante de Ciências Contábeis e trabalho com cálculos judiciais de precatórios no Tribunal de Justiça de Goiás. Antes disso, foram cinco anos em contabilidade e uma passagem pela área financeira de uma empresa de BPO.</p>
-        <p>Estudo para concursos com o mesmo método que compartilho aqui: ciclo de estudos, horas líquidas registradas, revisões programadas e muita questão da banca. O Rumo à Posse reúne o que funciona na prática, os concursos que estou acompanhando e os materiais que preparo.</p>
+        <img id="foto-sobre" class="foto-sobre" alt="Foto de Maycon Dowglas, autor do Rumo à Posse" hidden>
+        <h1>Eu já estive do <span class="hl">seu lado da mesa</span></h1>
+        <p class="sobre-intro">Sou Maycon Dowglas, graduando em Ciências Contábeis e concurseiro desde 2020. Já conquistei aprovações em concursos das áreas administrativa, policial e de guarda municipal, e fui aprovado em Direito na UFG pelo Enem 2022. O Rumo à Posse nasceu para compartilhar, sem enrolação, o que me levou a esses resultados.</p>
+
+        <div class="sobre-stats" role="list">
+          <div class="stat" role="listitem"><strong>Desde 2020</strong><span>estudando para concursos públicos</span></div>
+          <div class="stat" role="listitem"><strong>3 áreas</strong><span>com aprovação: administrativa, policial e guarda municipal</span></div>
+          <div class="stat" role="listitem"><strong>Enem 2022</strong><span>aprovado em Direito na UFG</span></div>
+          <div class="stat" role="listitem"><strong>Contábeis</strong><span>graduação em andamento</span></div>
+        </div>
+
+        <h2>Minha trajetória</h2>
+        <ol class="trajetoria">
+          <li><span class="quando">2020</span><h3>O começo</h3><p>Decidi buscar a estabilidade do serviço público e comecei a estudar do zero, montando a rotina entre trabalho e estudo.</p></li>
+          <li><span class="quando">Primeiras aprovações</span><h3>O método funcionando</h3><p>Vieram as aprovações em concursos de áreas bem diferentes: administrativa, policial e guarda municipal. Bancas e provas diferentes, a mesma base: ciclo de estudos, revisões e muita questão.</p></li>
+          <li><span class="quando">2022</span><h3>Aprovado em Direito na UFG</h3><p>Levei a disciplina dos concursos para o Enem e fui aprovado em Direito na Universidade Federal de Goiás.</p></li>
+          <li><span class="quando">Hoje</span><h3>Contabilidade, Justiça e o Rumo à Posse</h3><p>Curso Ciências Contábeis, trabalho com cálculos judiciais de precatórios no Tribunal de Justiça de Goiás e sigo estudando para os próximos concursos. Antes disso, foram cinco anos em contabilidade e uma passagem pela área financeira de uma empresa de BPO.</p></li>
+        </ol>
+
+        <h2>Por que confiar no que você lê aqui</h2>
+        <div class="sobre-pilares">
+          <div class="card"><h3>Testado em prova</h3><p>Nada aqui é teoria de quem nunca fez concurso. O método foi validado em provas administrativas, policiais e de guarda municipal.</p></div>
+          <div class="card"><h3>Rotina real</h3><p>Estudo trabalhando. Sei o que é encaixar horas líquidas depois do expediente e ainda revisar no fim de semana.</p></div>
+          <div class="card"><h3>Base técnica</h3><p>Formação em Contabilidade, aprovação em Direito e o dia a dia de cálculos judiciais: as matérias que mais assustam fazem parte da minha rotina.</p></div>
+        </div>
+
+        <blockquote>Aprovação não é sorte nem talento: é constância. Se eu consegui começar do zero em 2020, você também consegue dar o primeiro passo hoje.</blockquote>
+
+        <div class="sobre-cta">
+          <h2>Vamos juntos rumo à posse?</h2>
+          <p>Escolha seu próximo concurso, organize a rotina e acompanhe cada hora de estudo.</p>
+          <div class="actions">
+            <a class="btn marker" href="#concursos">Ver concursos abertos</a>
+            <a class="btn ghost" href="#mesa-de-estudos">Conhecer a Mesa de Estudos</a>
+            <a class="btn ghost" href="#artigos">Ler os artigos</a>
+          </div>
+        </div>
+
         <h2>Contato</h2>
         <p>Parcerias, dúvidas sobre materiais ou sugestões de artigo: <strong id="email-contato"></strong></p>
       </div>
@@ -733,7 +787,7 @@ td.cfc-links{font-size:.88rem;white-space:nowrap}
 <script src="dados-exemplo.js?v=20261119" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous" defer></script>
-<script src="site.js?v=20261120j" defer></script>
+<script src="site.js?v=20261128a" defer></script>
 <script src="interacao.js?v=20261120f" defer></script>
 </body>
 </html>

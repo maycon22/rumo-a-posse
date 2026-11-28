@@ -257,7 +257,7 @@ const SEO_VIEWS = {
   concursos:{titulo:"Concursos abertos e previstos", descricao:"Radar de concursos das áreas Tribunal, Fiscal, Controle e Gestão, Policial, Bancária, Legislativa e Administrativa: situação, vagas, salário, banca e inscrições."},
   materiais:{titulo:"Materiais para concursos", descricao:"Resumos, mapas mentais e cadernos de questões em PDF para concursos públicos."},
   "mesa-de-estudos":{titulo:"Mesa de Estudos", descricao:"Ciclo de estudos, cronômetro de horas líquidas, revisões programadas e desempenho em questões num só lugar."},
-  sobre:    {titulo:"Sobre", descricao:"Quem escreve o Rumo à Posse e como entrar em contato."}
+  sobre:    {titulo:"Sobre", descricao:"Graduando em Ciências Contábeis, concurseiro desde 2020, aprovado em concursos administrativos, policiais e de guarda municipal e em Direito na UFG pelo Enem 2022."}
 };
 
 /* ---------- Artigo ---------- */
