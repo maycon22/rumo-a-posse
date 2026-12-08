@@ -186,6 +186,20 @@ textarea{min-height:90px;resize:vertical}
 .seg button{border:0;background:transparent;padding:4px 10px;font-size:.82rem;cursor:pointer;color:var(--muted);font-weight:600}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .cmp .li .row{flex-wrap:wrap;row-gap:2px}
+/* Home: cards em duas colunas independentes (sem buracos entre cards de alturas diferentes) */
+.pn-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pn-masonry .cols{height:190px}
+.pn-masonry .dist{gap:14px}
+.pn-masonry .dist .bar{margin-top:6px}
+.dist .ses{white-space:nowrap;flex-shrink:0}
+@supports (container-type:inline-size){
+  .pn-heat{container-type:inline-size}
+  .pn-heat .heat-wrap{--c:clamp(11px,calc((100cqw - 112px) / 18),22px);gap:8px;padding-bottom:0}
+  .pn-heat .heat-days,.pn-heat .heat{grid-template-rows:repeat(7,var(--c));gap:4px}
+  .pn-heat .heat-days{line-height:var(--c);font-size:.7rem;width:28px;flex-shrink:0}
+  .pn-heat .heat i{width:var(--c);height:var(--c);border-radius:4px}
+  .pn-heat .legend{margin-top:12px!important;justify-content:flex-end}
+}
 @media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.cols.dense .t{display:none}.cols.dense .d{font-size:.62rem}}
 
@@ -2238,9 +2252,9 @@ function viewHoje() {
 
   // distribuição por disciplina
   const distHtml = `<div class="panel"><div class="ph"><h2>Tempo por disciplina</h2>${seg("data-pdist", PAINEL.dist, [["semana", "Semana"], ["mes", "Mês"]])}</div>${
-    P.distribuicao.length ? `<div class="dist">${P.distribuicao.slice(0, 10).map(g => `<div><div class="row between small" style="gap:8px"><span class="row" style="min-width:0;gap:8px"><span class="dot" style="background:${esc(g.cor)}"></span><span class="trunc">${esc(g.nome)}</span></span><span class="num" style="white-space:nowrap">${fmtH(g.min)} · ${Math.round(g.pct * 100)}%</span></div>
+    P.distribuicao.length ? `<div class="dist">${P.distribuicao.slice(0, 10).map(g => `<div><div class="row between small" style="gap:8px"><span class="row" style="min-width:0;gap:8px"><span class="dot" style="background:${esc(g.cor)}"></span><span class="trunc">${esc(g.nome)}</span><span class="muted ses">· ${plural(g.n, "sessão", "sessões")}</span></span><span class="num" style="white-space:nowrap">${fmtH(g.min)} · ${Math.round(g.pct * 100)}%</span></div>
       <div class="bar"><i style="width:${P.distribuicao[0].min ? g.min / P.distribuicao[0].min * 100 : 0}%;background:${esc(g.cor)}"></i></div>
-      <div class="row" style="gap:8px;margin-top:3px">${P.ambs.length > 1 ? ambTag(g.amb) : ""}<span class="muted small">${plural(g.n, "sessão", "sessões")}</span></div></div>`).join("")}</div>
+      ${P.ambs.length > 1 ? `<div class="row" style="gap:8px;margin-top:4px">${ambTag(g.amb)}</div>` : ""}</div>`).join("")}</div>
       ${P.distribuicao.length > 10 ? `<p class="muted small" style="margin-top:10px">+${P.distribuicao.length - 10} com menos tempo</p>` : ""}`
     : `<p class="muted">Nenhum estudo registrado ${PAINEL.dist === "mes" ? "neste mês" : "nesta semana"}.</p>`}</div>`;
 
@@ -2259,7 +2273,7 @@ function viewHoje() {
       ${P.ambs.length > 1 ? `<div class="quebra">${P.ambs.map(a => ambTag(a, `: <b>${fmtH(x.atual.por[a].min)}</b> <span>(antes ${fmtH(x.antes.por[a].min)})</span>`)).join("")}</div>` : ""}
       ${x.inteiro ? `<div class="muted small" style="margin-top:4px">${x.inteiroNome}: <span class="num">${fmtH(x.inteiro.min)}</span></div>` : ""}</div>`).join("")}</div></div>`;
 
-  const heatHtml = `<div class="panel"><div class="ph"><h2>Constância</h2><span class="muted small">últimas 18 semanas</span></div>${heatmap(18, P.minPorDia)}</div>`;
+  const heatHtml = `<div class="panel"><div class="ph"><h2>Constância</h2><span class="muted small">últimas 18 semanas</span></div><div class="pn-heat">${heatmap(18, P.minPorDia)}</div></div>`;
 
   return `<div class="head"><div><div class="label">${esc(S.config.painelNeutro ? "Seus estudos" : pAt && incl("concursos") ? [pAt.nome, pAt.cargo].filter(Boolean).join(" · ") : S.config.objetivo || "Seus estudos")}</div><h1>${fmtDate(t).replace(/^./, x => x.toUpperCase())}</h1></div>
     ${!incl("concursos") ? "" : prova != null ? `<div class="stat" style="text-align:right"><div class="v">${prova >= 0 ? prova : "—"}</div><div class="s">${prova > 0 ? "dias para a prova" : prova === 0 ? "a prova é hoje" : "a data da prova passou"}</div></div>` : `<a class="btn ghost sm" href="${pAt ? "#concursos/planos" : "#ajustes"}">Definir data da prova</a>`}</div>
@@ -2267,7 +2281,7 @@ function viewHoje() {
   <!--note-->
   <div class="grid">
     ${avisoDev}${next}${kpis}
-    <div class="grid g2" style="align-items:start">${[metasHtml, orgPainelHtml(F), planoHtml || aulasHtml, planoHtml ? aulasHtml : "", pendHtml, revHtml, provasHtml, distHtml, prodHtml, cmpHtml, heatHtml].filter(Boolean).join("")}</div>
+    <div class="grid g2 pn-masonry" style="align-items:start">${[metasHtml, orgPainelHtml(F), planoHtml || aulasHtml, planoHtml ? aulasHtml : "", pendHtml, revHtml, provasHtml, distHtml, prodHtml, cmpHtml, heatHtml].filter(Boolean).join("")}</div>
   </div>`;
 }
 function bindPainel() {
@@ -2277,7 +2291,25 @@ function bindPainel() {
   $$("[data-pdist]").forEach(b => b.onclick = () => { PAINEL.dist = b.dataset.pdist; salvar(); render(); });
   $$("[data-pprod]").forEach(b => b.onclick = () => { PAINEL.prod = b.dataset.pprod; salvar(); render(); });
   bindOrgPainel();
+  masonryPainel();
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(masonryPainel);
 }
+// Home: distribui os cards em duas colunas independentes, sempre colocando o próximo card na coluna mais curta.
+// Só mexe na posição dos elementos na tela (nada de dados).
+function masonryPainel() {
+  const box = document.querySelector("#main .pn-masonry"); if (!box) return;
+  const cols0 = box.querySelectorAll(":scope > .pn-col");
+  let cards = cols0.length ? [...box.querySelectorAll(":scope > .pn-col > *")] : [...box.children];
+  cards.forEach((c, i) => { if (c.dataset.ord == null) c.dataset.ord = i; });
+  cards.sort((a, b) => a.dataset.ord - b.dataset.ord);
+  box.replaceChildren(...cards);
+  if (cards.length < 2 || matchMedia("(max-width:860px)").matches) return;
+  const alt = [0, 0], cols = [0, 1].map(() => { const d = document.createElement("div"); d.className = "pn-col"; return d; });
+  const hs = cards.map(c => c.offsetHeight);
+  cards.forEach((c, i) => { const k = alt[0] <= alt[1] + 1 ? 0 : 1; cols[k].appendChild(c); alt[k] += hs[i] + 16; });
+  box.replaceChildren(...cols);
+}
+{ let tm; addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(masonryPainel, 150); }); }
 function colChart(items, max, goal = 0) {
   return `<div class="cols" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(it => `<div class="col"><span class="t">${esc(it.t)}</span>
     <div class="track">${goal ? `<span class="goal" style="bottom:${goal / max * 100}%" title="Meta do dia"></span>` : ""}<div class="b ${it.v ? "" : "zero"}" style="height:${it.v ? Math.max(3, it.v / max * 100) : 2}%;${it.color ? `background:${it.color}` : ""}"></div></div>
